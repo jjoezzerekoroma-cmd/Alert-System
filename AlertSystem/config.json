@@ -1,0 +1,34 @@
+
+
+{
+    "apis": {
+        "merchant_balance": {
+            "url": "http://127.0.0.1:8000/api/v1/merchants/{account_id}/balance",
+            "method": "GET",
+            "headers": {}
+        }
+    },
+    "alerts": [
+        {
+            "id": "ALERT_WAL_01",
+            "api_ref": "merchant_balance",
+            "params": {
+                "account_id": "ACC-9921"
+            },
+            "threshold": {
+                "operator": "<",
+                "value": 1000.0
+            },
+            "scheduler_cron": "*/15 * * * *",
+            "channels": {
+                "sms": {
+                    "gateway": "https://sms.gateway/send",
+                    "recipient": "YOUR_PHONE_NUMBER"
+                },
+                "email": {
+                    "recipient": "finance@company"
+                }
+            }
+        }
+    ]
+}
